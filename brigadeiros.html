@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brigadeiros | Honey Cake</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">Honey Cake</a>
+
+        <nav class="nav">
+            <a href="index.html">Início</a>
+            <a href="bolos.html">Bolos de pote</a>
+            <a href="brigadeiros.html">Brigadeiros</a>
+        </nav>
+    </header>
+
+    <section class="catalog-banner">
+        <h1>Nossos Brigadeiros</h1>
+        <p>Pequenos momentos de felicidade em cada mordida!</p>
+    </section>
+
+    <main class="catalog-container">
+
+        <div class="catalog-heading">
+            <h2>Escolha seu sabor favorito</h2>
+            <p>Feitos com carinho para adoçar seu dia.</p>
+        </div>
+
+        <div class="catalog-grid">
+
+            <article class="cake-card brigadeiro-card">
+                <div class="cake-image">
+                    <img src="imagens/beijinho.jpg" alt="Brigadeiro de beijinho">
+                </div>
+                <div class="cake-info">
+                    <span class="cake-category">Clássico</span>
+                    <h3>Beijinho</h3>
+                    <p>Doce de coco com sabor suave e irresistível.</p>
+                    <div class="cake-price">R$ 2,00 <small>/ unidade</small></div>
+
+                    <label class="quantity-label">Quantidade:</label>
+                    <input type="number" min="1" value="1" class="quantity-input">
+
+                    <button class="buy-button" data-name="Beijinho">
+                        Comprar pelo WhatsApp
+                    </button>
+                </div>
+            </article>
+
+            <article class="cake-card brigadeiro-card">
+                <div class="cake-image">
+                    <img src="imagens/brigadeiro.jpg" alt="Brigadeiro tradicional">
+                </div>
+                <div class="cake-info">
+                    <span class="cake-category">Tradicional</span>
+                    <h3>Brigadeiro Tradicional</h3>
+                    <p>O clássico brigadeiro de chocolate que todo mundo ama.</p>
+                    <div class="cake-price">R$ 2,00 <small>/ unidade</small></div>
+
+                    <label class="quantity-label">Quantidade:</label>
+                    <input type="number" min="1" value="1" class="quantity-input">
+
+                    <button class="buy-button" data-name="Brigadeiro Tradicional">
+                        Comprar pelo WhatsApp
+                    </button>
+                </div>
+            </article>
+
+            <article class="cake-card brigadeiro-card">
+                <div class="cake-image">
+                    <img src="imagens/pacoca.jpg" alt="Brigadeiro de paçoca">
+                </div>
+                <div class="cake-info">
+                    <span class="cake-category">Especial</span>
+                    <h3>Paçoca</h3>
+                    <p>Uma combinação deliciosa de brigadeiro com amendoim.</p>
+                    <div class="cake-price">R$ 2,00 <small>/ unidade</small></div>
+
+                    <label class="quantity-label">Quantidade:</label>
+                    <input type="number" min="1" value="1" class="quantity-input">
+
+                    <button class="buy-button" data-name="Paçoca">
+                        Comprar pelo WhatsApp
+                    </button>
+                </div>
+            </article>
+
+            <article class="cake-card brigadeiro-card">
+                <div class="cake-image">
+                    <img src="imagens/bem-casado.jpg" alt="Brigadeiro bem casado">
+                </div>
+                <div class="cake-info">
+                    <span class="cake-category">Especial</span>
+                    <h3>Bem Casado</h3>
+                    <p>Uma mistura deliciosa de sabores para surpreender.</p>
+                    <div class="cake-price">R$ 2,00 <small>/ unidade</small></div>
+
+                    <label class="quantity-label">Quantidade:</label>
+                    <input type="number" min="1" value="1" class="quantity-input">
+
+                    <button class="buy-button" data-name="Bem Casado">
+                        Comprar pelo WhatsApp
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+        <a href="index.html" class="back-home">Voltar para o início</a>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Honey Cake | Feito com carinho 💜</p>
+    </footer>
+
+    <script>
+        const botoes = document.querySelectorAll(".buy-button");
+
+        botoes.forEach(botao => {
+            botao.addEventListener("click", () => {
+                const nome = botao.dataset.name;
+                const quantidade = botao.parentElement.querySelector(".quantity-input");
+                const unidades = Math.max(1, parseInt(quantidade.value) || 1);
+
+                const mensagem = `Olá, quero comprar ${unidades} unidades do brigadeiro ${nome}`;
+
+                const link = `https://wa.me/5589988174622?text=${encodeURIComponent(mensagem)}`;
+
+                window.open(link, "_blank");
+            });
+        });
+    </script>
+
+</body>
+</html>
